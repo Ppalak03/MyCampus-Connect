@@ -1,0 +1,48 @@
+CREATE DATABASE IF NOT EXISTS campus_connect CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE campus_connect;
+
+CREATE TABLE IF NOT EXISTS users (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(120) NOT NULL,
+ email VARCHAR(190) NOT NULL UNIQUE,
+ password VARCHAR(255) NOT NULL,
+ role ENUM('admin','faculty','student') NOT NULL DEFAULT 'student',
+ department VARCHAR(100) DEFAULT NULL,
+ semester TINYINT DEFAULT NULL,
+ roll_no VARCHAR(40) DEFAULT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS courses (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ code VARCHAR(30) NOT NULL UNIQUE,
+ title VARCHAR(150) NOT NULL,
+ department VARCHAR(100) NOT NULL,
+ semester TINYINT NOT NULL,
+ faculty VARCHAR(120) DEFAULT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS attendance (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ student_id INT NOT NULL,
+ course_id INT NOT NULL,
+ attendance_date DATE NOT NULL,
+ status ENUM('Present','Absent','Late') NOT NULL DEFAULT 'Present',
+ marked_by INT DEFAULT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY unique_attendance (student_id, course_id, attendance_date),
+ CONSTRAINT fk_att_student FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE,
+ CONSTRAINT fk_att_course FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
+ CONSTRAINT fk_att_marker FOREIGN KEY (marked_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS notices (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ title VARCHAR(180) NOT NULL,
+ content TEXT NOT NULL,
+ category VARCHAR(60) NOT NULL DEFAULT 'General',
+ posted_by INT DEFAULT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_notice_user FOREIGN KEY (posted_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
