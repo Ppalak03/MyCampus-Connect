@@ -28,11 +28,6 @@ A PHP + MySQL campus web application based on the **REST API-Based Campus Applic
 5. Open `http://localhost/campus_connect/setup.php` once. It creates the initial administrator account.
 6. Sign in at `http://localhost/campus_connect/`.
 
-### Initial administrator
-- Email: `admin@campusconnect.local`
-- Password: `Admin@123`
-
-**Immediately change the initial password** after signing in. For safety, delete `setup.php` after successful setup.
 
 ## Database configuration
 Edit `config/database.php` if your local MySQL credentials differ. XAMPP defaults are usually:
